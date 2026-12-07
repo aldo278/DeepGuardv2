@@ -110,7 +110,7 @@ check if too smooth or too irregular for CGI
 sobel operators
 https://en.wikipedia.org/wiki/Sobel_operator
 
-What is an Epoch????
+#### What is an Epoch????
 An Epoch is one full pass through the entire training set. With 50,000 training images, one epoch means the model has seen all 50,000 once (in batches of 32, so about 1563 weight updates). In the first NN, we set epochs=10m so it made 10 passes.
 
 Why more than one pass? A single look at the data isn't enough for the weights to settle on good values. Each pass improves them a bit more, like re-reading a textbook chapter several times. Too many epochs, though, ans the model starts memorizing the training images instead of learning general patterns (overfitting), which is exactly what the plot helps spot.
@@ -136,6 +136,11 @@ overfitted, model started memorizing the data, not learning.
 I need more data, or i might use a pretrained model from hugging face
 
 The CNN now contains 10 layers
+
+
+Initial training was done with the CIFAKE dataset, i added a few images to the data folder to start fine tuning
+• Initial Training: Begins with a blank neural network and randomly initialized weights.
+• Fine-Tuning: Begins with a finished, pre-trained base model that already possesses general intelligence or language capabilities
 
 Resume this session with:
 claude --resume da2b3c65-3449-4841-8f22-7fbb9f236377

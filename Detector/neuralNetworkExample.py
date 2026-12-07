@@ -41,7 +41,7 @@ import tensorflow as tf
 # The convolutional base is the first part of a CNN: the stack of Conv2D and MaxPooling2D layers
 # that extract features from the image, not a special keras object, just a name for that section of the model
 
-#first we create an emty model where layers are stack in a straight line, with each layer's output feeding into the next
+#first we create an empty model where layers are stack in a straight line, with each layer's output feeding into the next
 # Sequential works when the data flows throu one path with not branches
 model = models.Sequential()
 
@@ -110,7 +110,7 @@ history = model.fit(train_images, train_labels, epochs=10,
 # to evaluate the model
 # plt is matplotlib.pyplot, the standard plotting library for python, it is used to visualize the training process
 # history.history is a dictionary that fit filled in, with one list of values per metric, one value per epoch. So history.history["accuracy"]
-# is as list like [0.45, 0.62, ...] 10 numbers for your 10 epochs.
+# is as list like [0.45, 0.62, ...] 10 numbers for the 10 epochs.
 plt.plot(history.history["accuracy"], label = "accuracy")
 
 # same thing for accuracy on the validation data. Its drawn on the same axis so you get two lines to compare

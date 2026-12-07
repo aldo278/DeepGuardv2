@@ -1,3 +1,4 @@
+# this will turn detector into a small web server
 # run from the Detector folder: uvicorn server:app --host 127.0.0.1 --port 8000   (docs at http://127.0.0.1:8000/docs)
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,25 +7,30 @@ from pathlib import Path
 
 import registry
 
+# the sandbox and extension will send an image via http 
+
 MAX_BYTES = 10 * 1024 * 1024
 
 app = FastAPI(title="DeepGuard")
 
 # wide open for local development, restrict to the extension's origin before shipping
+# Cross-Origin Resource Sharing (CORS), an http header based security mechanism that allows a server to relax the same origin policy
+# a page at https://example.com cant make request to https://api-example.com unless the server allows it
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-
+# one endpoint, this simply returns a 200 OK so the caller can check if the server is running
 @app.get("/health")
 def health():
     return {"ok": True, "models": list(registry.MODELS)}
 
-
+# endpoint returns the list of available models
 @app.get("/models")
 def models():
     return {"models": list(registry.MODELS)}
 
 
 # models is an optional comma separated list like "logreg,watermark", default is all of them
+# uploads an image and gets a verdict from the chosen or all models
 @app.post("/predict")
 async def predict(file: UploadFile = File(...), models: str = Form("")):
     names = [m.strip() for m in models.split(",") if m.strip()]
@@ -85,3 +91,7 @@ def evaluate(models: str = Form("")):
 
 # the sandbox page. Mounted last so it only answers paths the API routes above do not
 app.mount("/", StaticFiles(directory=Path(__file__).parent.parent / "Sandbox", html=True), name="sandbox")
+
+
+# run with uvicorn server:app --host 127.0.0.1 --port 8000
+# uvicorn is the program that helps run fastAPI apps. 
